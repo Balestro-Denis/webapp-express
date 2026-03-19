@@ -6,6 +6,8 @@ const connection = require("./database/connection");
 
 app.use(express.json());
 
+app.use(express.static("public"));
+
 const moviesRoutes = require("./routes/movies");
 app.use("/movies", moviesRoutes);
 
