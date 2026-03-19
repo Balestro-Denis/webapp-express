@@ -1,8 +1,13 @@
 const express = require("express");
-const connection = require("./database/connection");
-
 const app = express();
 const port = 3000;
+
+const connection = require("./database/connection");
+
+app.use(express.json());
+
+const moviesRoutes = require("./routes/movies");
+app.use("/movies", moviesRoutes);
 
 app.get("/", (req, res) => {
   res.send("Ciao mondo");
